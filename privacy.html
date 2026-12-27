@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f5f6fa" media="(prefers-color-scheme: light)" />
+  <title>Privacy Policy — MacNLift</title>
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .legal-page { max-width: 720px; margin: 0 auto; padding: 32px 20px 96px; }
+    .legal-page h1 { font-family: 'Sora', sans-serif; font-size: 28px; margin-bottom: 4px; }
+    .legal-page .updated { color: var(--text-dim); font-size: 13px; margin-bottom: 24px; }
+    .legal-page h2 { font-family: 'Sora', sans-serif; font-size: 18px; margin-top: 28px; margin-bottom: 8px; }
+    .legal-page p, .legal-page li { font-size: 14px; line-height: 1.6; color: var(--text); }
+    .legal-page ul { padding-left: 20px; margin: 8px 0; }
+    .legal-page a { color: var(--accent); text-decoration: underline; }
+    .legal-page .back-link { display: inline-block; margin-bottom: 16px; color: var(--text-dim); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main class="legal-page">
+    <a class="back-link" href="./index.html">← Back to MacNLift</a>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Last updated: December 27, 2025</p>
+
+    <p>MacNLift (“the app”, “we”) is a workout and nutrition tracker. This policy
+    explains what personal data the app handles, where it goes, and the
+    choices you have. If you have questions, contact
+    <a href="mailto:sunny.ownz@gmail.com">sunny.ownz@gmail.com</a>.</p>
+
+    <h2>Data we collect</h2>
+    <ul>
+      <li><strong>Account</strong> — if you sign in with Google, we receive your
+        Google account email, display name, profile picture URL and a unique user
+        ID (UID). Sign-in is optional; the app works fully without it.</li>
+      <li><strong>Workout data</strong> — the exercises, sets, reps, weights,
+        cardio sessions, routines and programs you create.</li>
+      <li><strong>Nutrition data</strong> — food entries, macros, sugar and
+        calorie targets, and the per-day intake log you build.</li>
+      <li><strong>Body metrics</strong> — any height, weight, age or body stats
+        you enter.</li>
+      <li><strong>Settings</strong> — units, theme, collapsible-section state.</li>
+      <li><strong>Food photos</strong> — if you use the photo recognition feature,
+        the image you capture is sent to our server to forward to Google Gemini
+        for analysis.</li>
+    </ul>
+    <p>The app does <strong>not</strong> collect contacts, location, calendar,
+    SMS, call logs, device identifiers (beyond those your platform provides to
+    any app), advertising IDs, or device sensor data outside what you type in
+    yourself.</p>
+
+    <h2>Where your data goes</h2>
+    <ul>
+      <li><strong>On your device</strong> — all workout, nutrition, body-metric
+        and setting data is stored locally in your browser (<code>localStorage</code>).
+        If you never sign in, nothing leaves the device.</li>
+      <li><strong>Firebase (Google LLC)</strong> — if you sign in, your workout,
+        nutrition, body-metric and setting data is synced to Firebase Firestore
+        under your UID so your phone and web client stay in sync. Firebase
+        Authentication stores your Google credential. See
+        <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Firebase privacy</a>
+        and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</li>
+      <li><strong>Food search (USDA FoodData Central)</strong> — when you search
+        for a food, the search text you type is sent to the USDA public API
+        through our Vercel proxy. The proxy forwards only your query string;
+        no account info is sent.</li>
+      <li><strong>Food photo recognition (Google Gemini)</strong> — when you
+        take a photo of a meal and tap recognize, the image bytes are sent to
+        our Vercel proxy which forwards them to the Google Gemini API. We do
+        not retain the image on our server beyond the HTTP request’s lifetime.
+        Google processes the image per their
+        <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API terms</a>.</li>
+      <li><strong>Vercel</strong> — the proxy endpoints are hosted on Vercel.
+        Vercel’s normal request logs (IP address, user agent, timestamp) apply.
+        See <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener">Vercel privacy</a>.</li>
+    </ul>
+
+    <h2>How long we keep it</h2>
+    <p>Local data stays until you clear it from the device or uninstall the app.
+    Cloud data stays in Firestore under your UID until you delete it or ask us
+    to delete it. Proxy requests to USDA, Gemini and Vercel are not persisted
+    beyond standard short-term request logs on those providers.</p>
+
+    <h2>Sharing</h2>
+    <p>We do not sell personal data. We do not share your data with
+    advertisers. The only third parties that see data are the providers listed
+    above (Google/Firebase, USDA, Google Gemini, Vercel), and only for the
+    specific function described.</p>
+
+    <h2>Your choices</h2>
+    <ul>
+      <li><strong>Use the app without an account</strong> — skip sign-in and
+        data stays local only.</li>
+      <li><strong>Export</strong> — Settings → Data → Export downloads a JSON
+        copy of everything.</li>
+      <li><strong>Delete</strong> — Settings → Data → Clear wipes local data.
+        To delete cloud-synced data, sign in, clear, then let the app push the
+        empty state, or email us to delete your Firestore record.</li>
+      <li><strong>Sign out</strong> — Settings → Cloud sync → Sign out stops
+        further sync; local data remains.</li>
+    </ul>
+
+    <h2>Children</h2>
+    <p>MacNLift is not directed to children under 13. If you believe a child
+    under 13 has used the app, contact us and we will delete their data.</p>
+
+    <h2>Security</h2>
+    <p>Firestore rules restrict reads and writes so each signed-in user can
+    access only their own document (<code>request.auth.uid == userId</code>).
+    All transport is over HTTPS.</p>
+
+    <h2>Changes</h2>
+    <p>If this policy changes, the “Last updated” date above will change. For
+    material changes, we will surface a notice in the app before the change
+    takes effect.</p>
+
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:sunny.ownz@gmail.com">sunny.ownz@gmail.com</a>.</p>
+  </main>
+</body>
+</html>

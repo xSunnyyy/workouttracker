@@ -132,9 +132,25 @@ window.addEventListener('appinstalled', () => {
   // ---------- Modal manager
   const modalRoot = $('#modal-root');
   let currentModalOnClose = null;
+  // Back-button support: each openModal pushes a history entry; hardware/gesture
+  // back pops it, which fires popstate -> closes the modal. closeModal only
+  // calls history.back() if the close came from the UI (not from popstate),
+  // so the history and the modal stay in sync.
+  let modalHistoryDepth = 0;
+  let poppingModal = false;
+  window.addEventListener('popstate', () => {
+    if (modalHistoryDepth > 0) {
+      modalHistoryDepth--;
+      poppingModal = true;
+      closeModal();
+      poppingModal = false;
+    }
+  });
   function openModal({ title, body, footer, fullHeight = false, onClose = null }) {
     closeModal();
     currentModalOnClose = onClose;
+    history.pushState({ modal: true }, '');
+    modalHistoryDepth++;
     const backdrop = el('div', { class: 'modal-backdrop', onclick: (e) => { if (e.target === backdrop) closeModal(); } });
     const modal = el('div', { class: 'modal' });
     if (fullHeight) modal.style.height = '92vh';
@@ -163,10 +179,17 @@ window.addEventListener('appinstalled', () => {
     return { backdrop, modal, body: bodyEl };
   }
   function closeModal() {
+    const wasOpen = modalRoot.children.length > 0;
     const cb = currentModalOnClose;
     currentModalOnClose = null;
     modalRoot.innerHTML = '';
     document.body.style.overflow = '';
+    // If close came from UI (X button, backdrop, programmatic), pop the matching
+    // history entry too. If it came from popstate, the entry is already gone.
+    if (wasOpen && !poppingModal && modalHistoryDepth > 0) {
+      modalHistoryDepth--;
+      history.back();
+    }
     if (cb) try { cb(); } catch (e) { console.error(e); }
   }
 
